@@ -1,5 +1,7 @@
 # Troubleshooting Guide for Dojo and Dijit
-Running into issues? Here are some common problems and how to fix them when working with Dojo and Dijit.
+If you’re running into problems while building or testing your Dojo-based feedback form, this page is here to help. Below you’ll find common issues, error messages, and simple solutions for fixing them. Whether you're just getting started or debugging a specific problem, check here first before diving deeper.
+
+
 
 ## The widgets don’t appear styled or interactive
 **Symptoms:**
