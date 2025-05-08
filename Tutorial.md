@@ -200,3 +200,7 @@ on(button, "click", function() {
 });
 ```
 Now if the user tries to submit the form with empty fields or an invalid email, they'll see built-in red error outlines, get helpful messages on hover, and be prevented from submitting until everything is valid.
+
+### Need Help?
+
+Check the [Troubleshooting Guide](./Troubleshooting) for common errors and how to fix them.
