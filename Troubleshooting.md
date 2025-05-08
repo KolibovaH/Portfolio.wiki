@@ -47,7 +47,7 @@ Running into issues? Here are some common problems and how to fix them when work
 - You enter a valid email like `test@example.com` and it still shows an error.
 
 **Fix:**
-Double-check your `regExp` attribute. Here's a safe version:
+- Double-check your `regExp` attribute. Here's a safe version:
 ```
 regExp="^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
 
@@ -59,8 +59,7 @@ Note the double backslashes (\\) which are required inside HTML attribute values
 - When clicking the button, the page reloads and form data disappears.
 
 **Fix:**
-
-Make sure the button has `type="button"` — not `submit` — to avoid triggering form submission:
+- Make sure the button has `type="button"` — not `submit` — to avoid triggering form submission:
 ```
 <button data-dojo-type="dijit/form/Button" type="button">Submit</button>
 
