@@ -82,9 +82,9 @@ Follow comments in the code (`<!-->`) to get explanation step-by-step.
 
 ```
 
-### Key concepts for beginners:
+### Key concepts:
 - `data-dojo-type` tells Dojo to turn regular HTML elements into interactive widgets.
-- The `ValidationTextBox` adds basic built-in form checks.
+- `ValidationTextBox` adds basic built-in form checks.
 - `claro.css` provides modern visual styling.
 
 
