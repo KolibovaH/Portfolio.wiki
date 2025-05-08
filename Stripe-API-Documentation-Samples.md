@@ -90,12 +90,13 @@ Stripe returns a **JSON object** for every request. A successful response will i
 - **Error Example (`400 Bad Request`):**
 ```
 {
-  "id": "cus_1234567890",
-  "object": "customer",
-  "email": "customer@example.com",
-  "name": "Jane Doe",
-  ...
+  "error": {
+    "type": "invalid_request_error",
+    "message": "Missing required param: email.",
+    "param": "email"
+  }
 }
+
 ```
 Stripe uses standard HTTP status codes to indicate success (`200`, `201`) or errors (`400`, `401`, `402`, etc.).
 
