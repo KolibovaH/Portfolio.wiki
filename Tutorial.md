@@ -15,6 +15,7 @@ A user-friendly form with:
 - Email field (`dijit/form/ValidationTextBox`)
 - Message area (`dijit/form/Textarea`)
 - Submit button (`dijit/form/Button`)
+
 A message area that displays the submitted input.
 
 ## 1. Project Setup
