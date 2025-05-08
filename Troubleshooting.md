@@ -59,7 +59,7 @@ Note the double backslashes (\\) which are required inside HTML attribute values
 - When clicking the button, the page reloads and form data disappears.
 
 **Fix:**
-- Make sure the button has `type="button"` — not `submit` — to avoid triggering form submission:
+- Make sure the button has `type="button"` — not `"submit"` — to avoid triggering form submission:
 ```
 <button data-dojo-type="dijit/form/Button" type="button">Submit</button>
 
