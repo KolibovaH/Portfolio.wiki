@@ -28,8 +28,85 @@ curl https://api.stripe.com/v1/customers \
 ```
 Both examples are valid. The `-u` format is shorthand for Basic Auth, and the colon (`:`) means an empty password.
 
+**Test in the Right Environment**
+
+- Test mode keys (`sk_test_...`) allow you to safely simulate API interactions.
+
+- Live mode keys (`sk_live_...`) are used in production.
+
+Stripe’s API base URL remains the same for both test and live environments; the mode is determined by the key you use.
+
 ## Request and Responses of the Stripe API
- ...
+The Stripe API is a RESTful interface that uses standard HTTP methods and JSON payloads for communication. Each interaction with the API involves sending an HTTP request and receiving a JSON-formatted response.
+
+### Request Format
+Stripe API requests follow a consistent structure:
+
+- **Base URL:**
+```
+https://api.stripe.com
+```
+
+- **HTTP Methods Used:**
+
+`GET` – Retrieve resources (e.g., a customer or charge)
+
+`POST` – Create or modify resources
+
+`DELETE` – Remove resources
+
+- **Authentication:**
+
+Use your secret key in the `Authorization` header:
+```
+Authorization: Bearer sk_test_YourSecretKey
+
+```
+- **Content Type:**
+
+Stripe expects data to be sent as `application/x-www-form-urlencoded`.
+
+**Example (Create a Customer):**
+
+```
+curl https://api.stripe.com/v1/customers \
+  -u sk_test_YourSecretKey: \
+  -d "email=customer@example.com" \
+  -d "name=Jane Doe"
+```
+### Response Format
+Stripe returns a **JSON object** for every request. A successful response will include a structured object representing the resource you interacted with.
+
+- **Success Example (`201 Created`):**
+```
+{
+  "id": "cus_1234567890",
+  "object": "customer",
+  "email": "customer@example.com",
+  "name": "Jane Doe",
+  ...
+}
+```
+- **Error Example (`400 Bad Request`):**
+```
+{
+  "id": "cus_1234567890",
+  "object": "customer",
+  "email": "customer@example.com",
+  "name": "Jane Doe",
+  ...
+}
+```
+Stripe uses standard HTTP status codes to indicate success (`200`, `201`) or errors (`400`, `401`, `402`, etc.).
+
+**Idempotency**
+
+For operations like charging a card, Stripe supports **idempotency keys** to prevent duplicate transactions if a request is retried. Add the key as a header:
+```
+Idempotency-Key: a_unique_key_generated_by_you
+```
+
+
 ## Functionalities (Objects)
  ...Description of what I can do with the API, there are many, but describe just one functionality...
  - check balances of credit card
@@ -71,13 +148,6 @@ End-point for this operation: `{{baseUrl}}/v1/balance`
   ]
 }
 ```
-#### Responses 
-Responses will return standard codes.
-
-`Code 200: OK`
-
-`400: Bad Request`
-
 #### Parameters (Attributes)
 
 ##### `available` - Available funds that you can transfer or pay out.
