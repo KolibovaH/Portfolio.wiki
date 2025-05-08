@@ -7,6 +7,7 @@ This tutorial will guide you through creating an interactive feedback form using
 - How to create input fields using Dijit widgets
 - How to use JavaScript to respond to form input
 - How to update the page dynamically with the submitted data
+- And as a bonus, how to add a basic form validation to avoid submitting incomplete or incorrect data.
 
 ## What Will Be Your Result
 A user-friendly form with:
@@ -133,3 +134,69 @@ require([
 3. You should see the submitted data displayed below the form.
 
 Congratulations! You've built your first interactive Dojo form.
+
+# Adding Basic Form Validation
+To help users avoid submitting incomplete or incorrect data, Dojo's Dijit widgets include built-in validation features. Here's how you can take advantage of them with minimal code changes.
+
+## We'll Cover
+- Requiring that **name** and **message** are filled in
+- Enforcing that **email** follows a valid format
+- Preventing submission if any field is invalid
+
+## Step 1: Add Validation Attributes in HTML
+Update your form inputs like this:
+```
+<input data-dojo-type="dijit/form/TextBox"
+       id="name"
+       name="name"
+       required="true"
+       placeHolder="Enter your name" />
+
+<input data-dojo-type="dijit/form/ValidationTextBox"
+       id="email"
+       name="email"
+       required="true"
+       placeHolder="email@example.com"
+       regExp="^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+       invalidMessage="Please enter a valid email address." />
+
+<textarea data-dojo-type="dijit/form/Textarea"
+          id="message"
+          name="message"
+          required="true"
+          placeHolder="Write your message..."></textarea>
+
+```
+**Explanation:**
+- `required="true"` ensures the field can’t be left empty.
+- `regExp` on the email field uses a simple pattern to check valid format.
+- `invalidMessage` gives users a friendly error message if the check fails.
+- `placeHolder` adds helpful placeholder text.
+
+## Step 2: Check for Validity in JavaScript
+Before displaying the result, check whether each widget is valid:
+```
+on(button, "click", function() {
+  var nameWidget = registry.byId("name");
+  var emailWidget = registry.byId("email");
+  var messageWidget = registry.byId("message");
+
+  // Check validity of all widgets
+  if (!nameWidget.isValid() || !emailWidget.isValid() || !messageWidget.isValid()) {
+    alert("Please fill out all fields correctly.");
+    return;
+  }
+
+  var name = nameWidget.get("value");
+  var email = emailWidget.get("value");
+  var message = messageWidget.get("value");
+
+  var resultNode = dom.byId("result");
+  resultNode.innerHTML =
+    "<h3>Submitted Feedback</h3>" +
+    "<p><strong>Name:</strong> " + name + "</p>" +
+    "<p><strong>Email:</strong> " + email + "</p>" +
+    "<p><strong>Message:</strong> " + message + "</p>";
+});
+```
+Now if the user tries to submit the form with empty fields or an invalid email, they'll see built-in red error outlines, get helpful messages on hover, and be prevented from submitting until everything is valid.
