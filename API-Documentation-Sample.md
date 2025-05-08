@@ -5,7 +5,7 @@
 ## Introduction
 The Stripe API is a powerful and flexible RESTful interface that enables developers to integrate payment processing into websites and applications. Whether you're building a subscription service, an online store, or a marketplace, Stripe provides secure and scalable tools to manage transactions, customers, invoices, and more.
 
-## How to Connect and Authenticate to the Stripe API
+## How to Connect and Authenticate
 To connect to the Stripe API, use the following base URL: `https://api.stripe.com` 
 
 Stripe uses [API keys](https://docs.stripe.com/keys) to authenticate all API requests. To obtain your API key, you’ll first need to create an account in the [Stripe Dashboard](https://dashboard.stripe.com/).
@@ -36,7 +36,7 @@ Both examples are valid. The `-u` format is shorthand for Basic Auth, and the co
 
 Stripe’s API base URL remains the same for both test and live environments; the mode is determined by the key you use.
 
-## Request and Responses of the Stripe API
+## Request and Responses
 The Stripe API is a RESTful interface that uses standard HTTP methods and JSON payloads for communication. Each interaction with the API involves sending an HTTP request and receiving a JSON-formatted response.
 
 ### Request Format
