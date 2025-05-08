@@ -12,7 +12,7 @@ Stripe uses [API keys](https://docs.stripe.com/keys) to authenticate all API req
 
 Once registered, navigate to the [API keys section](https://dashboard.stripe.com/apikeys) of your dashboard to view and copy your **Secret key**. This key will be used to authorize your API requests.
 
-Include the **Secret** key in the `Authorization` header as a **Bearer token** in every request.
+Include the **Secret key** in the `Authorization` header as a **Bearer token** in every request.
 
 **Example using `curl`:**
 ```
