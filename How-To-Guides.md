@@ -60,5 +60,5 @@ When you open the page in your browser, you’ll see:
 - A styled button labeled **Click Me!**
 - Clicking the button updates the paragraph below to say: **"Button clicked!"**
 
-## Reusability Tip
+_Reusability Tip_: 
 You can reuse this pattern for other widgets (like sliders, text boxes, or dialogs), making it easy to integrate interactive UI elements into your Dojo applications.
