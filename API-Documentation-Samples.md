@@ -1,6 +1,6 @@
 <!-- Comments: for the source of this info, use https://docs.stripe.com/api/balance/balance_object. For testing, use your Postman -->
 
-# Sample Stripe API Documentation
+# Stripe API Documentation
 
 ## Introduction
 The Stripe API is a powerful and flexible RESTful interface that enables developers to integrate payment processing into websites and applications. Whether you're building a subscription service, an online store, or a marketplace, Stripe provides secure and scalable tools to manage transactions, customers, invoices, and more.
