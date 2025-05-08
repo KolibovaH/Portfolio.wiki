@@ -1,6 +1,7 @@
 Welcome to my GitHub Wiki portfolio – a curated collection of technical documentation samples showcasing my ability to write clear, structured, and user-focused content. This portfolio includes various documentation types aimed at both technical and non-technical audiences.
 
 Included Documentation Types:
+
 **API Reference Docs** – REST API endpoint descriptions, request/response examples, error codes.
 
 **How-To Guides** – Step-by-step instructions for specific use cases or tools.
