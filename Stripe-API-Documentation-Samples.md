@@ -3,13 +3,30 @@
 # Sample Stripe API Documentation
 
 ## Introduction
- ...what is Stripe. <desription of API> (financial services, for developers,...)
+The Stripe API is a powerful and flexible RESTful interface that enables developers to integrate payment processing into websites and applications. Whether you're building a subscription service, an online store, or a marketplace, Stripe provides secure and scalable tools to manage transactions, customers, invoices, and more.
 
-## How to Connect to the Stripe API
- ...to connect you need to use Base URL: https://api.stripe.com, register an acc on Stripe web...
+## How to Connect and Authenticate to the Stripe API
+To connect to the Stripe API, use the following base URL: `https://api.stripe.com` 
 
-## How to Authenticate to Stripe API
- ...steps..., supported authentication methods, give an example....
+Stripe uses [API keys](https://docs.stripe.com/keys) to authenticate all API requests. To obtain your API key, you’ll first need to create an account in the [Stripe Dashboard](https://dashboard.stripe.com/).
+
+Once registered, navigate to the [API keys section](https://dashboard.stripe.com/apikeys) of your dashboard to view and copy your **Secret key**. This key will be used to authorize your API requests.
+
+Include the **Secret** key in the `Authorization` header as a **Bearer token** in every request.
+
+**Example using `curl`:**
+```
+curl https://api.stripe.com/v1/customers \
+  -u sk_test_4eC39HqLyjWDarjtT1zdp7dc: \
+  -G
+```
+**Example using using the `Authorization` header explicitly:**
+```
+curl https://api.stripe.com/v1/customers \
+  -u sk_test_4eC39HqLyjWDarjtT1zdp7dc: \
+  -G
+```
+Both examples are valid. The `-u` format is shorthand for Basic Auth, and the colon (`:`) means an empty password.
 
 ## Request and Responses of the Stripe API
  ...
