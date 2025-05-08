@@ -35,7 +35,7 @@ Before you can use Dojo or Dijit components, you need to create a basic HTML pag
 - `dojoConfig` enables auto-parsing of widgets in the DOM.
 
 ## 2. JavaScript Setup (`app.js`)
-ith the HTML in place, the next step is to write the JavaScript that creates and initializes your Dojo widget. We’ll use Dojo’s `require()` function to load the necessary modules, such as the `Button` widget from Dijit and basic DOM utilities. This script will render the button and define what happens when it's clicked.
+With the HTML in place, the next step is to write the JavaScript that creates and initializes your Dojo widget. We’ll use Dojo’s `require()` function to load the necessary modules, such as the `Button` widget from Dijit and basic DOM utilities. This script will render the button and define what happens when it's clicked.
 
 ```
 require([
