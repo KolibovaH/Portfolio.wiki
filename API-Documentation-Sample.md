@@ -1,3 +1,17 @@
+<!-- NOTE: This is the LinkedIn text for adding this docs:
+Technical Writing Portfolio (GitHub Wiki)
+I’ve created a public documentation portfolio showcasing my technical writing skills, including:
+
+API Documentation (Stripe)
+
+UI Widget Tutorials (Dojo/Dijit)
+
+How-to Guides, Validation Tips, and Troubleshooting
+
+All written with clarity, structure, and developer usability in mind.
+
+📎 [View the portfolio on GitHub »](https://github.com/KolibovaH/Portfolio/wiki)
+
 <!-- Comments: for the source of this info, use https://docs.stripe.com/api/balance/balance_object. For testing, use your Postman -->
 
 # Stripe API Documentation
