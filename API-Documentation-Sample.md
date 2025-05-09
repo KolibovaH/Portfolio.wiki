@@ -139,7 +139,7 @@ You can use the Balance request to find out what is the balance on my credit car
 
 Operations available:
 
-| Operations | Endpoint |Description|
+| Operation | Endpoint |Description|
 |----------|----------|----------|
 | `GET`    | `{{baseUrl}}/v1/balance`    | Reterieve a balance.|
 
@@ -215,7 +215,7 @@ This object represents a customer of your business. Use it to create recurring c
 
 Operations available:
 
-| Operations | Endpoint | Description |
+| Operation | Endpoint | Description |
 |----------|----------|----------|
 | `POST`    | `{{baseUrl}}/v1/customers`    | Create a customer.|
 | `POST`    | `{{baseUrl}}/v1/customers/:id` | Update a customer. |
