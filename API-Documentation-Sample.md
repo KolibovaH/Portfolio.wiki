@@ -112,7 +112,7 @@ Stripe returns a **JSON object** for every request. A successful response will i
 }
 
 ```
-Stripe uses standard HTTP status codes to indicate success (`200`, `201`) or errors (`400`, `401`, `402`, etc.).
+Stripe uses standard HTTP status codes to indicate success (`200`, `201`) or errors (`400`, `401`, `402`, etc.). For the full list of error messages and error handling, refer to [Stripe documentation](https://docs.stripe.com/api/errors). 
 
 **Idempotency**
 
@@ -122,17 +122,18 @@ Idempotency-Key: a_unique_key_generated_by_you
 ```
 
 
-## Functionalities (Objects)
- ...Description of what I can do with the API, there are many, but describe just one functionality...
- - check balances of credit card
- - ...
+## Functionalities
+
 ### Balance
 You can use the Balance request to find out what is the balance on my credit card...
 
-`GET` operation is possible for this request.
+Oprations available:
 
-End-point for this operation: `{{baseUrl}}/v1/balance`
+| Operations | Endpoint |Description|
+|----------|----------|----------|
+| `GET`    | `{{baseUrl}}/v1/balance`    | Reterieve a balance.|
 
+The Balance Object
 ```
 {
   "object": "balance",
@@ -165,9 +166,167 @@ End-point for this operation: `{{baseUrl}}/v1/balance`
 ```
 #### Parameters (Attributes)
 
-##### `available` - Available funds that you can transfer or pay out.
-Value - array of objects.
+- **`available`**
+
+**Value** - `array of objects`
+
+**Description** - Available funds that you can transfer or pay out automatically by Stripe or explicitly through the [Transfers API](https://docs.stripe.com/api/balance/balance_object#transfers) or [Payouts API](https://docs.stripe.com/api/balance/balance_object#payouts). You can find the available balance for each currency and payment type in the source_types property.
+
+Child Parameters:
+
+| Key | Value | Description |
+|----------|----------|----------|
+| `available.amount`  | `integer` | Balance amount.   |
+| `available.currency`| `enum`    | Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies). |
+| `available.source_types`  | `nullable object` | Breakdown of balance by source types. Funds coming from certain source / payment method types must be shown separately.   |
+
+- **`livemode`**
+
+**Value** - `boolean`
+
+**Description** - `true` if in live mode, `false` if in test mode.
+
+- **`pending`**
+
+**Value** - `array of objects`
+
+**Description** - Funds that aren’t available in the balance yet. You can find the pending balance for each currency and each payment type in the `source_types` property.
+
+Child Parameters:
+
+| Key | Value | Description |
+|----------|----------|----------|
+| `pending.amount`  | `integer` |  Balance amount.  |
+| `pending.currency`| `enum`    | Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies). |
+| `pending.source_types`  | `pending.source_types` | Breakdown of balance by source types. Funds coming from certain source / payment method types must be shown separately.   |
+
+### Customers
+This object represents a customer of your business. Use it to create recurring charges, save payment and contact information, and track payments that belong to the same customer.
+
+Oprations available:
+
+| Operations | Endpoint | Description |
+|----------|----------|----------|
+| `POST`    | `{{baseUrl}}/v1/customers`    | Create a customer.|
+| `POST`    | `{{baseUrl}}/v1/customers/:id` | Update a customer. |
+| `GET`     | `{{baseUrl}}/v1/customers`    | List all customers. |
+| `GET`     | `{{baseUrl}}/v1/customers/:id`| Retrieve a customer. |
+| `DELETE`  | `{{baseUrl}}/v1/customers/:id`| Delete a customer. |
+| `GET`     | `{{baseUrl}}/v1/customers/search`| Search a customer.|
+
+The Customers Object
+```
+{
+  "id": "cus_NffrFeUfNV2Hib",
+  "object": "customer",
+  "address": null,
+  "balance": 0,
+  "created": 1680893993,
+  "currency": null,
+  "default_source": null,
+  "delinquent": false,
+  "description": null,
+  "email": "jennyrosen@example.com",
+  "invoice_prefix": "0759376C",
+  "invoice_settings": {
+    "custom_fields": null,
+    "default_payment_method": null,
+    "footer": null,
+    "rendering_options": null
+  },
+  "livemode": false,
+  "metadata": {},
+  "name": "Jenny Rosen",
+  "next_invoice_sequence": 1,
+  "phone": null,
+  "preferred_locales": [],
+  "shipping": null,
+  "tax_exempt": "none",
+  "test_clock": null
+}
+```
+#### Parameters (Attributes)
+
+- **`id`**
+
+**Value** - `string`
+
+**Description** - Unique identifier for the object.
+
+- **`address`**
+
+**Value** - `nullable object`
+
+**Description** - The customer’s address.
+
+Child Parameters:
+
+| Key | Value | Description |
+|----------|----------|----------|
+| `address.city`  | `nullable string` | City, district, suburb, town, or village.   |
+| `address.country`| `nullable string` | Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)). |
+| `address.line1`  | `nullable string` | Address line 1 (e.g., street, PO Box, or company name).  |
+| `address.line2`  | `nullable string` | Address line 2 (e.g., apartment, suite, unit, or building). |
+| `address.postal_code` | `nullable string` | ZIP or postal code. |
+| `address.state` | `nullable string` | State, county, province, or region. |
+
+- **`description`**
+
+**Value** - `nullable string`
+
+**Description** - An arbitrary string attached to the object. Often useful for displaying to users.
+
+- **`email`**
+
+**Value** - `nullable string`
+
+**Description** - The customer’s email address.
+
+- **`metadata`**
+
+**Value** - `object`
+
+**Description** - Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+
+- **`name`**
+
+**Value** - `nullable string`
+
+**Description** - The customer’s full name or business name.
+
+- **`phone`**
+
+**Value** - `nullable string`
+
+**Description** - The customer’s phone number.
+
+- **`shipping`**
+
+**Value** - `nullable object`
+
+**Description** - Mailing and shipping address for the customer. Appears on invoices emailed to this customer.
+
+Child Parameters:
+
+| Key | Value | Description |
+|----------|----------|----------|
+| `shipping.address`  | `object` | Customer shipping address.  |
+| `shipping.name`| `string` | Customer name. |
+| `shipping.phone`  | `nullable string` | Customer phone (including extension).  |
+
+- **`tax`**
+
+**Value** - `object`
+
+**Description** - Tax details for the customer.
+
+Child Parameters:
+
+| Key | Value | Description |
+|----------|----------|----------|
+| `tax.automatic_tax`  | `enum` | Surfaces if automatic tax computation is possible given the current customer location information.  |
+| `tax.ip_address`| `nullable string` | A recent IP address of the customer used for tax reporting and tax location inference. |
+| `tax.location`  | `nullable object` | The identified tax location of the customer.  |
 
 
-##### `pending` - Funds that aren’t available in the balance yet.
-Value - array of objects.
+
