@@ -127,7 +127,7 @@ Idempotency-Key: a_unique_key_generated_by_you
 ### Balance
 You can use the Balance request to find out what is the balance on my credit card...
 
-Oprations available:
+Operations available:
 
 | Operations | Endpoint |Description|
 |----------|----------|----------|
@@ -203,7 +203,7 @@ Child Parameters:
 ### Customers
 This object represents a customer of your business. Use it to create recurring charges, save payment and contact information, and track payments that belong to the same customer.
 
-Oprations available:
+Operations available:
 
 | Operations | Endpoint | Description |
 |----------|----------|----------|
