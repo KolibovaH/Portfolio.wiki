@@ -112,7 +112,18 @@ Stripe returns a **JSON object** for every request. A successful response will i
 }
 
 ```
-Stripe uses standard HTTP status codes to indicate success (`200`, `201`) or errors (`400`, `401`, `402`, etc.). For the full list of error messages and error handling, refer to [Stripe documentation](https://docs.stripe.com/api/errors). 
+### Errors
+|  Code    |          | Description |
+|----------|----------|----------|
+|   200      | OK | Success. |
+|   400      | Bad Request | Unacceptable request, often due to missing a required parameter. |
+|   401      | Unauthorized | No valid API key provided. |
+|   402      | Request Failed | The parameters were valid but the request failed. |
+|   403      | Forbidden | The API key doesn’t have permissions to perform the request. |
+|   404      | Not Found | The requested resource doesn’t exist. |
+|   409      | Conflict | The request conflicts with another request. |
+|   429      | Too Many Requests | Too many requests hit the API too quickly. |
+|   500, 502, 503, 504      | Server Errors | Something went wrong on Stripe’s end. |
 
 **Idempotency**
 
