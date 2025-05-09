@@ -112,6 +112,13 @@ Stripe returns a **JSON object** for every request. A successful response will i
 }
 
 ```
+**Idempotency**
+
+For operations like charging a card, Stripe supports **idempotency keys** to prevent duplicate transactions if a request is retried. Add the key as a header:
+```
+Idempotency-Key: a_unique_key_generated_by_you
+```
+
 ### Errors
 |  Code    |          | Description |
 |----------|----------|----------|
@@ -124,14 +131,6 @@ Stripe returns a **JSON object** for every request. A successful response will i
 |   409      | Conflict | The request conflicts with another request. |
 |   429      | Too Many Requests | Too many requests hit the API too quickly. |
 |   500, 502, 503, 504      | Server Errors | Something went wrong on Stripe’s end. |
-
-**Idempotency**
-
-For operations like charging a card, Stripe supports **idempotency keys** to prevent duplicate transactions if a request is retried. Add the key as a header:
-```
-Idempotency-Key: a_unique_key_generated_by_you
-```
-
 
 ## Functionalities
 
